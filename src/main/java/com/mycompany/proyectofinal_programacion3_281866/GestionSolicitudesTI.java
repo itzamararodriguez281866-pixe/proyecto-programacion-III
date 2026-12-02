@@ -4,11 +4,156 @@
  */
 package com.mycompany.proyectofinal_programacion3_281866;
 
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.util.regex.Pattern;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+
 /**
  *
- * @author puma_
+ * @author puma_ and jossue el colaborador 
  */
 public class GestionSolicitudesTI extends javax.swing.JFrame {
+    
+    private File archivo = new File("solicitudes.txt");
+    
+        // RegEx
+    private static final String REGEX_NOMBRE = "^[a-zA-ZáéíóúÁÉÍÓÚñÑ\\s]+$";
+    private static final String REGEX_MATRICULA = "^\\d{6}$"; 
+    private static final String REGEX_CORREO = "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$";
+    //VALIDACION
+    private static final String PATRON_DESCRIPCION = "^.{10,200}$";
+    
+    
+        //creamos un boleano que nos dice si es true (si encontro una matricula ya hecha) o false si no existe con un bufer reader
+    public boolean existeMatricula(String matriculaBuscada){
+        
+        if (!archivo.exists()){
+            return false;
+        }
+            
+        try (BufferedReader br = new BufferedReader(new FileReader(archivo))){
+            String linea;
+            while ((linea = br.readLine()) != null){
+                String[] datos = linea.split("\\|");
+                if (datos.length > 2 && datos[2].equals(matriculaBuscada)){ //salta hasta la parte de matricula
+                    return true;
+                }
+            }
+        }catch (IOException e) {
+        JOptionPane.showMessageDialog(this, "Error al leer el archivo .txt");
+        }
+        return false; // retorna false si no hay una matricula duplicada    
+        
+    }
+    
+    
+        public void registrarParticipantes(){
+        String nombre = txtNombre.getText().trim(); 
+        String matricula = txtMatricula.getText().trim(); 
+        String correo = txtCorreo.getText().trim();
+        String categoria = txtCategoria.getText().trim(); 
+        String prioridad = cmbPrioridadRegistro.getSelectedItem().toString();
+        String descripcion = txtDescripcion.getText().trim();
+        
+            //aqui se valida si la entrada de cada variable esta vacia
+            if (nombre.isEmpty() || matricula.isEmpty() || correo.isEmpty() || categoria.isEmpty() || descripcion.isEmpty()) { 
+                JOptionPane.showMessageDialog(this, "Todos los campos deben llenarse"); 
+                return; 
+            }
+
+            // validaciones con RegEX
+            if (!Pattern.matches(REGEX_NOMBRE, nombre)) { 
+                JOptionPane.showMessageDialog(this, "El nombre solo debe contener letras, acentos y espacios."); 
+                return; 
+            } 
+            if (!Pattern.matches(REGEX_MATRICULA, matricula)) { 
+                JOptionPane.showMessageDialog(this, "La matricula debe contener solamente 6 numeros."); 
+                return;
+
+            } 
+
+            if (!Pattern.matches(REGEX_CORREO, correo)) { 
+                JOptionPane.showMessageDialog(this, "El formato del correo no es valido, intenta de nuevo."); 
+                return; 
+            }
+
+            if (!Pattern.matches(PATRON_DESCRIPCION, descripcion)) {
+            JOptionPane.showMessageDialog(this, "La descripcion solamente debe de tener de 10 a 200 caracteres."); 
+            return;
+            }
+
+            if (!categoria.equalsIgnoreCase("hardware") && !categoria.equalsIgnoreCase("software")) {
+                JOptionPane.showMessageDialog(this, "Categoria solo debe contener 'hardware' o 'software'."); 
+                return;
+            }
+
+            if(existeMatricula(matricula)){
+                JOptionPane.showMessageDialog(this, "La matrícula " + matricula + " ya existe, use otra.");
+                return;
+            }
+            nuevoFolio(nombre, matricula, correo, categoria, prioridad, descripcion);
+        }
+        
+        private void nuevoFolio(String nombre, String matricula, String correo, String categoria, String prioridad, String descripcion) {
+            int registros = 0;
+
+            //Contar registros existentes si el archivo ya fue creado
+            if (archivo.exists()) {
+                try (BufferedReader br = new BufferedReader(new FileReader(archivo))) {
+                    while (br.readLine() != null) {
+                        registros++;
+                    }
+                } catch (IOException e) {
+                    JOptionPane.showMessageDialog(this, "Error al leer el archivo.");
+                    return;
+                }
+            }
+
+            //Generar el folio autoincrementable (ej. ST001, ST002)
+            int siguiente = registros + 1;
+            String folio = String.format("%04d", siguiente);
+
+            String estadoInicial = "Pendiente";
+            //Construir la línea agregando el folio generado    
+            String nuevaLinea = folio + "|" + nombre + "|" + matricula + "|" + correo + "|" + categoria + "|" + prioridad + "|" + descripcion + "|" + estadoInicial + System.lineSeparator();
+
+            //Escribir el nuevo registro al final del archivo txt
+            try (FileWriter fw = new FileWriter(archivo, true)) {
+                fw.write(nuevaLinea);
+                JOptionPane.showMessageDialog(this, "Participante registrado con exito. Folio: " + folio);
+            } catch (IOException e) {
+                JOptionPane.showMessageDialog(this, "Error al escribir en el archivo.");
+            }
+        }
+        
+        public void cargarTabla() {
+            DefaultTableModel modelo = (DefaultTableModel) tblMostrarHistorial.getModel();
+            modelo.setRowCount(0); //limpia las filas de la tabla (para que no se acumulen)
+
+            if (!archivo.exists()) {
+                return;
+            }
+
+            try (BufferedReader br = new BufferedReader(new FileReader(archivo))) {
+                String linea;
+                while ((linea = br.readLine()) != null) {
+                    String[] datos = linea.split("\\|");
+                    //si cumple con los 8 datos ingresados (validos) agrega los datos a la tabla
+                    if (datos.length == 8) {
+                        modelo.addRow(datos);
+                    }
+                }
+            } catch (IOException e) {
+                JOptionPane.showMessageDialog(this, "Error al cargar el historial desde el archivo");
+            }
+        }
+
+        
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(GestionSolicitudesTI.class.getName());
 
@@ -287,7 +432,6 @@ public class GestionSolicitudesTI extends javax.swing.JFrame {
         );
 
         jLabel3.setFont(new java.awt.Font("Monospaced", 0, 12)); // NOI18N
-        jLabel3.setIcon(new javax.swing.ImageIcon("C:\\Users\\puma_\\OneDrive\\Documentos\\NetBeansProjects\\ProyectoFinal_Programacion3_281866\\src\\main\\java\\com\\mycompany\\proyectofinal_programacion3_281866\\image.png")); // NOI18N
         jLabel3.setText("TI");
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
@@ -343,18 +487,18 @@ public class GestionSolicitudesTI extends javax.swing.JFrame {
 
         txtNombre.setBackground(new java.awt.Color(255, 255, 255));
         txtNombre.setForeground(new java.awt.Color(0, 0, 0));
-        txtNombre.setText("jTextField1");
         txtNombre.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        txtNombre.addActionListener(this::txtNombreActionPerformed);
 
         txtMatricula.setBackground(new java.awt.Color(255, 255, 255));
         txtMatricula.setForeground(new java.awt.Color(0, 0, 0));
-        txtMatricula.setText("jTextField1");
         txtMatricula.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        txtMatricula.addActionListener(this::txtMatriculaActionPerformed);
 
         txtCorreo.setBackground(new java.awt.Color(255, 255, 255));
         txtCorreo.setForeground(new java.awt.Color(0, 0, 0));
-        txtCorreo.setText("jTextField1");
         txtCorreo.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        txtCorreo.addActionListener(this::txtCorreoActionPerformed);
 
         jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel5.setForeground(new java.awt.Color(0, 0, 51));
@@ -374,7 +518,6 @@ public class GestionSolicitudesTI extends javax.swing.JFrame {
 
         txtCategoria.setBackground(new java.awt.Color(255, 255, 255));
         txtCategoria.setForeground(new java.awt.Color(0, 0, 0));
-        txtCategoria.setText("jTextField1");
         txtCategoria.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         txtCategoria.addActionListener(this::txtCategoriaActionPerformed);
 
@@ -394,18 +537,20 @@ public class GestionSolicitudesTI extends javax.swing.JFrame {
 
         txtDescripcion.setBackground(new java.awt.Color(255, 255, 255));
         txtDescripcion.setForeground(new java.awt.Color(0, 0, 0));
-        txtDescripcion.setText("jTextField1");
         txtDescripcion.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        txtDescripcion.addActionListener(this::txtDescripcionActionPerformed);
 
         btnRegistrar.setBackground(new java.awt.Color(8, 107, 157));
         btnRegistrar.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnRegistrar.setForeground(new java.awt.Color(255, 255, 255));
         btnRegistrar.setText("Registrar");
+        btnRegistrar.addActionListener(this::btnRegistrarActionPerformed);
 
         btnLimpiarRegistro.setBackground(new java.awt.Color(101, 7, 7));
         btnLimpiarRegistro.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnLimpiarRegistro.setForeground(new java.awt.Color(255, 255, 255));
         btnLimpiarRegistro.setText("Limpiar");
+        btnLimpiarRegistro.addActionListener(this::btnLimpiarRegistroActionPerformed);
 
         jLabel12.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel12.setForeground(new java.awt.Color(0, 0, 51));
@@ -603,10 +748,8 @@ public class GestionSolicitudesTI extends javax.swing.JFrame {
         btnBuscar.setText("Buscar");
         btnBuscar.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
 
-        jLabel24.setIcon(new javax.swing.ImageIcon("C:\\Users\\puma_\\OneDrive\\Documentos\\NetBeansProjects\\ProyectoFinal_Programacion3_281866\\src\\main\\java\\com\\mycompany\\proyectofinal_programacion3_281866\\image (1).png")); // NOI18N
         jLabel24.setText("jLabel23");
 
-        jLabel23.setIcon(new javax.swing.ImageIcon("C:\\Users\\puma_\\OneDrive\\Documentos\\NetBeansProjects\\ProyectoFinal_Programacion3_281866\\src\\main\\java\\com\\mycompany\\proyectofinal_programacion3_281866\\image (2).png")); // NOI18N
         jLabel23.setText("jLabel23");
 
         tblBusqueda.setBackground(new java.awt.Color(255, 255, 255));
@@ -762,7 +905,8 @@ public class GestionSolicitudesTI extends javax.swing.JFrame {
     }//GEN-LAST:event_jComboBox4ActionPerformed
 
     private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
-        // TODO add your handling code here:
+        DefaultTableModel modelo = (DefaultTableModel) tblMostrarHistorial.getModel();
+        modelo.setRowCount(0);
     }//GEN-LAST:event_jButton5ActionPerformed
 
     private void cmbPrioridadRegistroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbPrioridadRegistroActionPerformed
@@ -774,7 +918,7 @@ public class GestionSolicitudesTI extends javax.swing.JFrame {
     }//GEN-LAST:event_txtCategoriaActionPerformed
 
     private void btnMostrarHistorialActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMostrarHistorialActionPerformed
-        // TODO add your handling code here:
+        cargarTabla();
     }//GEN-LAST:event_btnMostrarHistorialActionPerformed
 
     private void cmbEstadoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbEstadoActionPerformed
@@ -784,6 +928,35 @@ public class GestionSolicitudesTI extends javax.swing.JFrame {
     private void cmbPrioridadBusquedaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbPrioridadBusquedaActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_cmbPrioridadBusquedaActionPerformed
+
+    private void txtMatriculaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtMatriculaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtMatriculaActionPerformed
+
+    private void txtNombreActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtNombreActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtNombreActionPerformed
+
+    private void txtCorreoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtCorreoActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtCorreoActionPerformed
+
+    private void txtDescripcionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtDescripcionActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtDescripcionActionPerformed
+
+    private void btnRegistrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegistrarActionPerformed
+        registrarParticipantes();
+    }//GEN-LAST:event_btnRegistrarActionPerformed
+
+    private void btnLimpiarRegistroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarRegistroActionPerformed
+        txtNombre.setText("");
+        txtMatricula.setText("");
+        txtCorreo.setText("");
+        txtCategoria.setText("");
+        txtDescripcion.setText("");
+        cmbPrioridadRegistro.setSelectedIndex(0);
+    }//GEN-LAST:event_btnLimpiarRegistroActionPerformed
 
     /**
      * @param args the command line arguments
