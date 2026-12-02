@@ -1,0 +1,5 @@
+0001|123456|wertghj|vcwedrfgh@vcx.com|HARdware|wedfgh12werfgds|Media|Pendiente
+0002|123456|wertghj|vcwedrfgh@vcx.com|HARdware|wedfgh12werfgds|Media|Pendiente
+0003|asdfgh|123456|1wertgh@gmai.com|software|Baja|12werty123e|Pendiente
+0004|asdfgh|123455|1wertgh@gmai.com|software|Baja|12werty123e|Pendiente
+0005|asdfgh|123255|1wertgh@gmai.com|software|Alta|12werty123e|Pendiente
