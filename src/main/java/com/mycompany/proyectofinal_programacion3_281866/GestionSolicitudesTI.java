@@ -19,7 +19,7 @@ import javax.swing.table.DefaultTableModel;
  */
 public class GestionSolicitudesTI extends javax.swing.JFrame {
     
-    private File archivo = new File("solicitudes.txt");
+    private final File archivo = new File("solicitudes.txt");
     
         // RegEx
     private static final String REGEX_NOMBRE = "^[a-zA-ZáéíóúÁÉÍÓÚñÑ\\s]+$";
@@ -148,11 +148,12 @@ public class GestionSolicitudesTI extends javax.swing.JFrame {
                         modelo.addRow(datos);
                     }
                 }
+                lblSolicitudesRegistradas.setText(String.valueOf("Solicitudes Registradas: " + modelo.getRowCount()));
             } catch (IOException e) {
                 JOptionPane.showMessageDialog(this, "Error al cargar el historial desde el archivo");
             }
         }
-
+    
         
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(GestionSolicitudesTI.class.getName());
@@ -162,6 +163,7 @@ public class GestionSolicitudesTI extends javax.swing.JFrame {
      */
     public GestionSolicitudesTI() {
         initComponents();
+       
     }
 
     /**
@@ -233,9 +235,10 @@ public class GestionSolicitudesTI extends javax.swing.JFrame {
         jLabel23 = new javax.swing.JLabel();
         jScrollPane3 = new javax.swing.JScrollPane();
         tblBusqueda = new javax.swing.JTable();
-        jButton8 = new javax.swing.JButton();
         btnBuscar1 = new javax.swing.JButton();
+        btnLimpiarBusqueda = new javax.swing.JButton();
         lblEstado = new javax.swing.JLabel();
+        pgbEstado = new javax.swing.JProgressBar();
 
         jPanel15.setBackground(new java.awt.Color(154, 184, 243));
 
@@ -435,6 +438,7 @@ public class GestionSolicitudesTI extends javax.swing.JFrame {
         );
 
         jLabel3.setFont(new java.awt.Font("Monospaced", 0, 12)); // NOI18N
+        jLabel3.setIcon(new javax.swing.ImageIcon("C:\\Users\\puma_\\OneDrive\\Documentos\\NetBeansProjects\\ProyectoFinal_Programacion3_281866\\src\\main\\java\\com\\mycompany\\proyectofinal_programacion3_281866\\image.png")); // NOI18N
         jLabel3.setText("TI");
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
@@ -568,7 +572,7 @@ public class GestionSolicitudesTI extends javax.swing.JFrame {
                 .addGroup(jPanel13Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel13Layout.createSequentialGroup()
                         .addComponent(jLabel11)
-                        .addGap(0, 664, Short.MAX_VALUE))
+                        .addGap(0, 691, Short.MAX_VALUE))
                     .addComponent(txtDescripcion)
                     .addGroup(jPanel13Layout.createSequentialGroup()
                         .addGap(28, 28, 28)
@@ -637,7 +641,7 @@ public class GestionSolicitudesTI extends javax.swing.JFrame {
                 .addGroup(jPanel13Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnLimpiarRegistro)
                     .addComponent(btnRegistrar))
-                .addContainerGap(97, Short.MAX_VALUE))
+                .addContainerGap(114, Short.MAX_VALUE))
         );
 
         jTabbedPane1.addTab("Registrar Solicitud", jPanel13);
@@ -681,7 +685,7 @@ public class GestionSolicitudesTI extends javax.swing.JFrame {
             .addGroup(jPanel14Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(jPanel14Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 768, Short.MAX_VALUE)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 795, Short.MAX_VALUE)
                     .addGroup(jPanel14Layout.createSequentialGroup()
                         .addComponent(btnMostrarHistorial)
                         .addGap(0, 0, Short.MAX_VALUE))
@@ -697,7 +701,7 @@ public class GestionSolicitudesTI extends javax.swing.JFrame {
                 .addGap(23, 23, 23)
                 .addComponent(btnMostrarHistorial)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 331, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 348, Short.MAX_VALUE)
                 .addGroup(jPanel14Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel14Layout.createSequentialGroup()
                         .addGap(18, 18, 18)
@@ -734,27 +738,31 @@ public class GestionSolicitudesTI extends javax.swing.JFrame {
 
         cmbEstado.setBackground(new java.awt.Color(100, 209, 239));
         cmbEstado.setForeground(new java.awt.Color(0, 0, 0));
-        cmbEstado.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Pendiente", "En proceso", "Resuelta" }));
+        cmbEstado.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "Pendiente", "En proceso", "Resuelta" }));
         cmbEstado.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         cmbEstado.addActionListener(this::cmbEstadoActionPerformed);
 
         cmbPrioridadBusqueda.setBackground(new java.awt.Color(100, 209, 239));
         cmbPrioridadBusqueda.setForeground(new java.awt.Color(0, 0, 0));
-        cmbPrioridadBusqueda.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Baja", "Media", "Alta" }));
+        cmbPrioridadBusqueda.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "Baja", "Media", "Alta" }));
         cmbPrioridadBusqueda.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         cmbPrioridadBusqueda.addActionListener(this::cmbPrioridadBusquedaActionPerformed);
 
         txtFolio.setBackground(new java.awt.Color(255, 255, 255));
         txtFolio.setForeground(new java.awt.Color(0, 0, 0));
+        txtFolio.addActionListener(this::txtFolioActionPerformed);
 
         btnActualizar.setBackground(new java.awt.Color(0, 102, 204));
         btnActualizar.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnActualizar.setForeground(new java.awt.Color(255, 255, 255));
         btnActualizar.setText("Actualizar");
         btnActualizar.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnActualizar.addActionListener(this::btnActualizarActionPerformed);
 
+        jLabel24.setIcon(new javax.swing.ImageIcon("C:\\Users\\puma_\\OneDrive\\Documentos\\NetBeansProjects\\ProyectoFinal_Programacion3_281866\\src\\main\\java\\com\\mycompany\\proyectofinal_programacion3_281866\\image (1).png")); // NOI18N
         jLabel24.setText("jLabel23");
 
+        jLabel23.setIcon(new javax.swing.ImageIcon("C:\\Users\\puma_\\OneDrive\\Documentos\\NetBeansProjects\\ProyectoFinal_Programacion3_281866\\src\\main\\java\\com\\mycompany\\proyectofinal_programacion3_281866\\image (2).png")); // NOI18N
         jLabel23.setText("jLabel23");
 
         tblBusqueda.setBackground(new java.awt.Color(255, 255, 255));
@@ -771,102 +779,93 @@ public class GestionSolicitudesTI extends javax.swing.JFrame {
         ));
         jScrollPane3.setViewportView(tblBusqueda);
 
-        jButton8.setBackground(new java.awt.Color(101, 7, 7));
-        jButton8.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jButton8.setForeground(new java.awt.Color(255, 255, 255));
-        jButton8.setText("Limpiar");
-
         btnBuscar1.setBackground(new java.awt.Color(51, 0, 51));
         btnBuscar1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnBuscar1.setForeground(new java.awt.Color(255, 255, 255));
         btnBuscar1.setText("Buscar");
         btnBuscar1.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnBuscar1.addActionListener(this::btnBuscar1ActionPerformed);
+
+        btnLimpiarBusqueda.setBackground(new java.awt.Color(101, 7, 7));
+        btnLimpiarBusqueda.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnLimpiarBusqueda.setForeground(new java.awt.Color(255, 255, 255));
+        btnLimpiarBusqueda.setText("Limpiar");
+        btnLimpiarBusqueda.addActionListener(this::btnLimpiarBusquedaActionPerformed);
 
         javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
         jPanel5.setLayout(jPanel5Layout);
         jPanel5Layout.setHorizontalGroup(
             jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel5Layout.createSequentialGroup()
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel5Layout.createSequentialGroup()
+                .addGap(18, 18, 18)
                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel5Layout.createSequentialGroup()
-                        .addGap(21, 21, 21)
-                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(jLabel19)
-                            .addGroup(jPanel5Layout.createSequentialGroup()
-                                .addComponent(jLabel9)
-                                .addGap(18, 18, 18)
-                                .addComponent(txtFolio, javax.swing.GroupLayout.PREFERRED_SIZE, 1, Short.MAX_VALUE)))
-                        .addGap(7, 7, 7)
+                        .addComponent(jLabel19)
+                        .addGap(40, 40, 40)
+                        .addComponent(jLabel21))
+                    .addGroup(jPanel5Layout.createSequentialGroup()
+                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel9)
+                            .addComponent(txtFolio, javax.swing.GroupLayout.PREFERRED_SIZE, 78, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(66, 66, 66)
+                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel20)
+                            .addComponent(cmbPrioridadBusqueda, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel5Layout.createSequentialGroup()
-                                .addGap(65, 65, 65)
-                                .addComponent(jLabel21))
+                                .addGap(9, 9, 9)
+                                .addComponent(jLabel22))
                             .addGroup(jPanel5Layout.createSequentialGroup()
-                                .addGap(66, 66, 66)
-                                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addGroup(jPanel5Layout.createSequentialGroup()
-                                        .addComponent(btnActualizar, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                        .addComponent(btnBuscar1, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                    .addGroup(jPanel5Layout.createSequentialGroup()
-                                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                            .addGroup(jPanel5Layout.createSequentialGroup()
-                                                .addComponent(jLabel20)
-                                                .addGap(54, 54, 54))
-                                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel5Layout.createSequentialGroup()
-                                                .addComponent(cmbPrioridadBusqueda, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)))
-                                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                            .addComponent(cmbEstado, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(jLabel22))))))
-                        .addGap(28, 28, 28)
-                        .addComponent(jLabel24, javax.swing.GroupLayout.PREFERRED_SIZE, 173, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jLabel23, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 44, Short.MAX_VALUE))
-                    .addComponent(jScrollPane3, javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel5Layout.createSequentialGroup()
-                        .addGap(0, 0, Short.MAX_VALUE)
-                        .addComponent(jButton8)))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(cmbEstado, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnBuscar1, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jLabel24, javax.swing.GroupLayout.PREFERRED_SIZE, 173, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jLabel23, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(28, 28, 28))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel5Layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(btnActualizar, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(btnLimpiarBusqueda)
+                .addGap(44, 44, 44))
+            .addGroup(jPanel5Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jScrollPane3)
                 .addContainerGap())
         );
         jPanel5Layout.setVerticalGroup(
             jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel5Layout.createSequentialGroup()
-                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jLabel23, javax.swing.GroupLayout.PREFERRED_SIZE, 134, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addGroup(jPanel5Layout.createSequentialGroup()
-                            .addContainerGap()
-                            .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                .addComponent(jLabel19)
-                                .addComponent(jLabel21))
-                            .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addGroup(jPanel5Layout.createSequentialGroup()
-                                    .addGap(9, 9, 9)
-                                    .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                        .addGroup(jPanel5Layout.createSequentialGroup()
-                                            .addComponent(jLabel20)
-                                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                            .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                                .addComponent(cmbPrioridadBusqueda, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                                .addComponent(cmbEstado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                                        .addComponent(jLabel22)))
-                                .addGroup(jPanel5Layout.createSequentialGroup()
-                                    .addGap(18, 18, 18)
-                                    .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                        .addComponent(txtFolio, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addComponent(jLabel9))))
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                            .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                .addComponent(btnActualizar)
-                                .addComponent(btnBuscar1)))
-                        .addComponent(jLabel24, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(jLabel23, javax.swing.GroupLayout.PREFERRED_SIZE, 134, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jLabel24, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel5Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel19)
+                            .addComponent(jLabel21))
+                        .addGap(9, 9, 9)
+                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel9)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(jLabel20)
+                                .addComponent(jLabel22)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(cmbPrioridadBusqueda, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(cmbEstado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnBuscar1)
+                            .addComponent(txtFolio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addGap(18, 18, 18)
+                .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 263, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane3, javax.swing.GroupLayout.DEFAULT_SIZE, 184, Short.MAX_VALUE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jButton8)
-                .addGap(90, 90, 90))
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnLimpiarBusqueda, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnActualizar)))
         );
 
         jTabbedPane1.addTab("Buscar", jPanel5);
@@ -882,13 +881,17 @@ public class GestionSolicitudesTI extends javax.swing.JFrame {
             .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jTabbedPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 784, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(6, 6, 6)
-                        .addComponent(lblEstado)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGap(12, 12, 12)
+                        .addComponent(lblEstado)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(pgbEstado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap(617, Short.MAX_VALUE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jTabbedPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
+                        .addContainerGap())))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -898,9 +901,14 @@ public class GestionSolicitudesTI extends javax.swing.JFrame {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jTabbedPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 498, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(lblEstado))))
+                        .addComponent(jTabbedPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 515, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGap(23, 23, 23)
+                                .addComponent(pgbEstado, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGap(12, 12, 12)
+                                .addComponent(lblEstado, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE))))))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -934,6 +942,8 @@ public class GestionSolicitudesTI extends javax.swing.JFrame {
     private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
         DefaultTableModel modelo = (DefaultTableModel) tblMostrarHistorial.getModel();
         modelo.setRowCount(0);
+        
+        lblSolicitudesRegistradas.setText("");
     }//GEN-LAST:event_jButton5ActionPerformed
 
     private void cmbPrioridadRegistroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbPrioridadRegistroActionPerformed
@@ -985,6 +995,57 @@ public class GestionSolicitudesTI extends javax.swing.JFrame {
         cmbPrioridadRegistro.setSelectedIndex(0);
     }//GEN-LAST:event_btnLimpiarRegistroActionPerformed
 
+    private void btnLimpiarBusquedaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarBusquedaActionPerformed
+        txtFolio.setText("");
+        DefaultTableModel modelo = (DefaultTableModel) tblBusqueda.getModel();
+        modelo.setRowCount(0);
+    }//GEN-LAST:event_btnLimpiarBusquedaActionPerformed
+
+    private void btnBuscar1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscar1ActionPerformed
+        // TODO add your handling code here:
+        try{
+           //Refrescamos la tabla con los filtros
+           Busqueda.getData(txtFolio, cmbPrioridadBusqueda, cmbEstado, tblBusqueda, lblSolicitudesRegistradas, archivo);
+        }catch(IOException e){
+            JOptionPane.showMessageDialog(this, "Error al cargar el historial desde el archivo");          
+        }      
+    }//GEN-LAST:event_btnBuscar1ActionPerformed
+
+    private void btnActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnActualizarActionPerformed
+        // TODO add your handling code here:
+        //Obtenemos la fila seleccionada
+        int filaSeleccionada = tblBusqueda.getSelectedRow(); 
+        //opciones para la actualizacion
+        String[] opciones = {
+            "Pendiente", "En proceso", "Resuelta"
+        };
+        //Validamos que tenemos seleccionada una fila
+        if(filaSeleccionada > -1){
+            //Obtenemos el estado actual y el folio
+            String estadoActual = tblBusqueda.getValueAt(filaSeleccionada, 7).toString();
+            String folio = tblBusqueda.getValueAt(filaSeleccionada, 0).toString();
+            //abrimos una ventana de dialogo para solicitar el nuevo valor
+            String nuevoEstado = (String)JOptionPane.showInputDialog(this, "Selecciona el nuevo estado","Cambiar Estado",JOptionPane.QUESTION_MESSAGE, null,opciones,"Resuelta");
+            
+            //Validamos el nuevo estado
+            if(nuevoEstado!=null && !nuevoEstado.equals(estadoActual)){
+              try{
+                  //Mandamos llamar actualizar
+                  Busqueda.actualizar(archivo, folio, nuevoEstado);
+                  //Refrescamos la tabla
+                  Busqueda.getData(txtFolio, cmbPrioridadBusqueda, cmbEstado, tblBusqueda, lblSolicitudesRegistradas, archivo);
+                  
+              } catch (IOException e){
+                JOptionPane.showMessageDialog(this, "Error al cargar el historial desde el archivo");  
+              }
+            }
+        }
+    }//GEN-LAST:event_btnActualizarActionPerformed
+
+    private void txtFolioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtFolioActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtFolioActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -1013,6 +1074,7 @@ public class GestionSolicitudesTI extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnActualizar;
     private javax.swing.JButton btnBuscar1;
+    private javax.swing.JButton btnLimpiarBusqueda;
     private javax.swing.JButton btnLimpiarRegistro;
     private javax.swing.JButton btnMostrarHistorial;
     private javax.swing.JButton btnRegistrar;
@@ -1021,7 +1083,6 @@ public class GestionSolicitudesTI extends javax.swing.JFrame {
     private javax.swing.JComboBox<String> cmbPrioridadRegistro;
     private javax.swing.JButton jButton4;
     private javax.swing.JButton jButton5;
-    private javax.swing.JButton jButton8;
     private javax.swing.JComboBox<String> jComboBox4;
     private javax.swing.JComboBox<String> jComboBox5;
     private javax.swing.JLabel jLabel1;
@@ -1066,6 +1127,7 @@ public class GestionSolicitudesTI extends javax.swing.JFrame {
     private javax.swing.JTextField jTextField6;
     private javax.swing.JLabel lblEstado;
     private javax.swing.JLabel lblSolicitudesRegistradas;
+    private javax.swing.JProgressBar pgbEstado;
     private javax.swing.JTable tblBusqueda;
     private javax.swing.JTable tblMostrarHistorial;
     private javax.swing.JTextField txtCategoria;
