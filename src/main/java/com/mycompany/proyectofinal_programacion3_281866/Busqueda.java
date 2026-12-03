@@ -28,6 +28,30 @@ public class Busqueda {
     static void getData(JTextField txtFolio, JComboBox cmbPrioridadBusqueda, JComboBox cmbEstado, JTable tblBusqueda, JLabel lblSolicitudesRegistradas, File archivo) throws IOException {
         //Obtenemos los valores de los filtros
         String filtroUno = txtFolio.getText();
+        
+        if (!filtroUno.isEmpty()) {
+            
+            //se puede escribir 1 o 001 y lo convierte a ST001
+            if (filtroUno.matches("^\\d{1,3}$")) {
+                int numero = Integer.parseInt(filtroUno);
+                filtroUno = String.format("ST%03d", numero);
+                txtFolio.setText(filtroUno);
+            } 
+            //convierte a mayusculas 
+            else if (filtroUno.toUpperCase().matches("^ST\\d{3}$")) {
+                filtroUno = filtroUno.toUpperCase();
+                txtFolio.setText(filtroUno);
+            } 
+            else {
+                JOptionPane.showMessageDialog(null, 
+                    "Debe ser un número (ej: 1, 001) o con formato exacto 'ST001'.", 
+                    "Error de entrada", 
+                    JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+        }
+        
+        
         //Cast sirve para indicar explicitamente que tipo de dato estas recuperando
         String filtroDos = (String) cmbPrioridadBusqueda.getSelectedItem();
         String filtroTres = (String) cmbEstado.getSelectedItem();
@@ -39,6 +63,8 @@ public class Busqueda {
         if (!archivo.exists()) {
             return;
         }
+        
+        
     //leemos el archivo y regresamos los datos filtrados
         try (BufferedReader br = new BufferedReader(new FileReader(archivo))) {
             String linea;

@@ -9,8 +9,11 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.regex.Pattern;
 import javax.swing.JOptionPane;
+import javax.swing.SwingUtilities;
 import javax.swing.table.DefaultTableModel;
 
 /**
@@ -116,7 +119,7 @@ public class GestionSolicitudesTI extends javax.swing.JFrame {
 
             //Generar el folio autoincrementable (ej. ST001, ST002)
             int siguiente = registros + 1;
-            String folio = String.format("%04d", siguiente);
+            String folio = String.format("ST%03d", siguiente);
 
             String estadoInicial = "Pendiente";
             //Construir la línea agregando el folio generado    
@@ -136,23 +139,68 @@ public class GestionSolicitudesTI extends javax.swing.JFrame {
             modelo.setRowCount(0); //limpia las filas de la tabla (para que no se acumulen)
 
             if (!archivo.exists()) {
+                lblEstado.setText("Estado: No se encontró el archivo.");
+                pgbEstado.setValue(0);
+                JOptionPane.showMessageDialog(this, "No se encontraron registros.");
                 return;
             }
+            
+            lblEstado.setText("Estado: Cargando registros...");
+            pgbEstado.setValue(0);
+            pgbEstado.setIndeterminate(true);//una animacion
 
-            try (BufferedReader br = new BufferedReader(new FileReader(archivo))) {
-                String linea;
-                while ((linea = br.readLine()) != null) {
-                    String[] datos = linea.split("\\|");
-                    //si cumple con los 8 datos ingresados (validos) agrega los datos a la tabla
-                    if (datos.length == 8) {
-                        modelo.addRow(datos);
+            Thread hiloLectura = new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    List<String[]> filas = new ArrayList<>();
+
+                    try (BufferedReader br = new BufferedReader(new FileReader(archivo))) {
+                        String linea;
+                        while ((linea = br.readLine()) != null) {
+                            String[] datos = linea.split("\\|");
+                            if (datos.length == 8) {
+                                filas.add(datos);
+                            }
+                        }
+                    } catch (IOException e) {
+                        SwingUtilities.invokeLater(() -> {
+                            JOptionPane.showMessageDialog(GestionSolicitudesTI.this, "Error al cargar el historial desde el archivo");
+                        });
+                        return;
                     }
+                    
+                    try {
+                        Thread.sleep(1500); 
+                    } catch (InterruptedException e) {
+                        Thread.currentThread().interrupt();
+                    }
+
+                    // actualizar la interfaz gráfica
+                    SwingUtilities.invokeLater(() -> {
+                        for (String[] fila : filas) {
+                            modelo.addRow(fila);
+                        }
+
+                        int total = modelo.getRowCount();
+                        lblSolicitudesRegistradas.setText("Solicitudes Registradas: " + total);
+                        lblEstado.setText("Estado: Cargado correctamente ");
+                        pgbEstado.setIndeterminate(false);
+                        pgbEstado.setValue(100);
+
+                        //mensaje registros encontrados
+                        JOptionPane.showMessageDialog(
+                            GestionSolicitudesTI.this,
+                            "Carga completada con éxito. Se encontraron " + total + " registros.",
+                            "Carga Finalizada",
+                            JOptionPane.INFORMATION_MESSAGE
+                        );
+                    });
                 }
-                lblSolicitudesRegistradas.setText(String.valueOf("Solicitudes Registradas: " + modelo.getRowCount()));
-            } catch (IOException e) {
-                JOptionPane.showMessageDialog(this, "Error al cargar el historial desde el archivo");
-            }
+            });
+
+            hiloLectura.start();
         }
+        
     
         
     
@@ -438,7 +486,7 @@ public class GestionSolicitudesTI extends javax.swing.JFrame {
         );
 
         jLabel3.setFont(new java.awt.Font("Monospaced", 0, 12)); // NOI18N
-        jLabel3.setIcon(new javax.swing.ImageIcon("C:\\Users\\puma_\\OneDrive\\Documentos\\NetBeansProjects\\ProyectoFinal_Programacion3_281866\\src\\main\\java\\com\\mycompany\\proyectofinal_programacion3_281866\\image.png")); // NOI18N
+        jLabel3.setIcon(new javax.swing.ImageIcon("C:\\Users\\jossu\\Desktop\\proyecto\\proyecto-programacion-III\\src\\main\\java\\com\\mycompany\\proyectofinal_programacion3_281866\\image.png")); // NOI18N
         jLabel3.setText("TI");
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
@@ -572,7 +620,7 @@ public class GestionSolicitudesTI extends javax.swing.JFrame {
                 .addGroup(jPanel13Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel13Layout.createSequentialGroup()
                         .addComponent(jLabel11)
-                        .addGap(0, 691, Short.MAX_VALUE))
+                        .addGap(0, 692, Short.MAX_VALUE))
                     .addComponent(txtDescripcion)
                     .addGroup(jPanel13Layout.createSequentialGroup()
                         .addGap(28, 28, 28)
@@ -759,10 +807,10 @@ public class GestionSolicitudesTI extends javax.swing.JFrame {
         btnActualizar.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         btnActualizar.addActionListener(this::btnActualizarActionPerformed);
 
-        jLabel24.setIcon(new javax.swing.ImageIcon("C:\\Users\\puma_\\OneDrive\\Documentos\\NetBeansProjects\\ProyectoFinal_Programacion3_281866\\src\\main\\java\\com\\mycompany\\proyectofinal_programacion3_281866\\image (1).png")); // NOI18N
+        jLabel24.setIcon(new javax.swing.ImageIcon("C:\\Users\\jossu\\Desktop\\proyecto\\proyecto-programacion-III\\src\\main\\java\\com\\mycompany\\proyectofinal_programacion3_281866\\image (1).png")); // NOI18N
         jLabel24.setText("jLabel23");
 
-        jLabel23.setIcon(new javax.swing.ImageIcon("C:\\Users\\puma_\\OneDrive\\Documentos\\NetBeansProjects\\ProyectoFinal_Programacion3_281866\\src\\main\\java\\com\\mycompany\\proyectofinal_programacion3_281866\\image (2).png")); // NOI18N
+        jLabel23.setIcon(new javax.swing.ImageIcon("C:\\Users\\jossu\\Desktop\\proyecto\\proyecto-programacion-III\\src\\main\\java\\com\\mycompany\\proyectofinal_programacion3_281866\\image (2).png")); // NOI18N
         jLabel23.setText("jLabel23");
 
         tblBusqueda.setBackground(new java.awt.Color(255, 255, 255));
@@ -1043,7 +1091,7 @@ public class GestionSolicitudesTI extends javax.swing.JFrame {
     }//GEN-LAST:event_btnActualizarActionPerformed
 
     private void txtFolioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtFolioActionPerformed
-        // TODO add your handling code here:
+
     }//GEN-LAST:event_txtFolioActionPerformed
 
     /**
