@@ -486,7 +486,6 @@ public class GestionSolicitudesTI extends javax.swing.JFrame {
         );
 
         jLabel3.setFont(new java.awt.Font("Monospaced", 0, 12)); // NOI18N
-        jLabel3.setIcon(new javax.swing.ImageIcon("C:\\Users\\jossu\\Desktop\\proyecto\\proyecto-programacion-III\\src\\main\\java\\com\\mycompany\\proyectofinal_programacion3_281866\\image.png")); // NOI18N
         jLabel3.setText("TI");
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
@@ -807,19 +806,15 @@ public class GestionSolicitudesTI extends javax.swing.JFrame {
         btnActualizar.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         btnActualizar.addActionListener(this::btnActualizarActionPerformed);
 
-        jLabel24.setIcon(new javax.swing.ImageIcon("C:\\Users\\jossu\\Desktop\\proyecto\\proyecto-programacion-III\\src\\main\\java\\com\\mycompany\\proyectofinal_programacion3_281866\\image (1).png")); // NOI18N
         jLabel24.setText("jLabel23");
 
-        jLabel23.setIcon(new javax.swing.ImageIcon("C:\\Users\\jossu\\Desktop\\proyecto\\proyecto-programacion-III\\src\\main\\java\\com\\mycompany\\proyectofinal_programacion3_281866\\image (2).png")); // NOI18N
         jLabel23.setText("jLabel23");
 
         tblBusqueda.setBackground(new java.awt.Color(255, 255, 255));
         tblBusqueda.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         tblBusqueda.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null}
+
             },
             new String [] {
                 "Folio", "Nombre", "Matrícula", "correo", "Categoría", "Prioridad", "Descripción ", "Estado"
@@ -1047,6 +1042,8 @@ public class GestionSolicitudesTI extends javax.swing.JFrame {
         txtFolio.setText("");
         DefaultTableModel modelo = (DefaultTableModel) tblBusqueda.getModel();
         modelo.setRowCount(0);
+        cmbPrioridadBusqueda.setSelectedIndex(0);
+        cmbEstado.setSelectedIndex(0);
     }//GEN-LAST:event_btnLimpiarBusquedaActionPerformed
 
     private void btnBuscar1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscar1ActionPerformed
@@ -1054,6 +1051,12 @@ public class GestionSolicitudesTI extends javax.swing.JFrame {
         try{
            //Refrescamos la tabla con los filtros
            Busqueda.getData(txtFolio, cmbPrioridadBusqueda, cmbEstado, tblBusqueda, lblSolicitudesRegistradas, archivo);
+           
+           //Validamos que exista el folio
+            String folio = txtFolio.getText().trim();
+            if (!folio.isEmpty() && tblBusqueda.getRowCount() == 0) {
+                JOptionPane.showMessageDialog(this, "No existe registro con el folio: " + folio);
+        }
         }catch(IOException e){
             JOptionPane.showMessageDialog(this, "Error al cargar el historial desde el archivo");          
         }      
@@ -1061,8 +1064,23 @@ public class GestionSolicitudesTI extends javax.swing.JFrame {
 
     private void btnActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnActualizarActionPerformed
         // TODO add your handling code here:
+        if (tblBusqueda.getRowCount() == 0) {
+            JOptionPane.showMessageDialog(this,"No hay solicitudes cargadas en la tabla. Realiza una búsqueda primero.", 
+                "Tabla vacía", 
+                JOptionPane.WARNING_MESSAGE);
+            return;
+        }
         //Obtenemos la fila seleccionada
         int filaSeleccionada = tblBusqueda.getSelectedRow(); 
+        
+        if(filaSeleccionada == -1 ){
+              //Manejo de error si el usuario no seleccionó ninguna fila
+              JOptionPane.showMessageDialog(this, 
+                "Por favor, selecciona una solicitud de la tabla antes de actualizar.", 
+                "Ninguna fila seleccionada", 
+                JOptionPane.WARNING_MESSAGE);
+              return;
+            }
         //opciones para la actualizacion
         String[] opciones = {
             "Pendiente", "En proceso", "Resuelta"
