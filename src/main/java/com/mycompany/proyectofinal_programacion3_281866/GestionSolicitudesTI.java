@@ -486,6 +486,7 @@ public class GestionSolicitudesTI extends javax.swing.JFrame {
         );
 
         jLabel3.setFont(new java.awt.Font("Monospaced", 0, 12)); // NOI18N
+        jLabel3.setIcon(new javax.swing.ImageIcon("C:\\Users\\jossu\\Desktop\\proyecto\\proyecto-programacion-III\\src\\main\\java\\com\\mycompany\\proyectofinal_programacion3_281866\\image.png")); // NOI18N
         jLabel3.setText("TI");
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
@@ -712,7 +713,15 @@ public class GestionSolicitudesTI extends javax.swing.JFrame {
             new String [] {
                 "Folio", "Nombre", "Matrícula", "correo", "Categoría", "Prioridad", "Descripción ", "Estado"
             }
-        ));
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
         jScrollPane1.setViewportView(tblMostrarHistorial);
 
         jButton5.setBackground(new java.awt.Color(101, 7, 7));
@@ -806,8 +815,10 @@ public class GestionSolicitudesTI extends javax.swing.JFrame {
         btnActualizar.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         btnActualizar.addActionListener(this::btnActualizarActionPerformed);
 
+        jLabel24.setIcon(new javax.swing.ImageIcon("C:\\Users\\jossu\\Desktop\\proyecto\\proyecto-programacion-III\\src\\main\\java\\com\\mycompany\\proyectofinal_programacion3_281866\\image (1).png")); // NOI18N
         jLabel24.setText("jLabel23");
 
+        jLabel23.setIcon(new javax.swing.ImageIcon("C:\\Users\\jossu\\Desktop\\proyecto\\proyecto-programacion-III\\src\\main\\java\\com\\mycompany\\proyectofinal_programacion3_281866\\image (2).png")); // NOI18N
         jLabel23.setText("jLabel23");
 
         tblBusqueda.setBackground(new java.awt.Color(255, 255, 255));
@@ -819,7 +830,15 @@ public class GestionSolicitudesTI extends javax.swing.JFrame {
             new String [] {
                 "Folio", "Nombre", "Matrícula", "correo", "Categoría", "Prioridad", "Descripción ", "Estado"
             }
-        ));
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
         jScrollPane3.setViewportView(tblBusqueda);
 
         btnBuscar1.setBackground(new java.awt.Color(51, 0, 51));

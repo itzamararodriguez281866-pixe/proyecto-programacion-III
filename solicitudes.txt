@@ -1,8 +1,9 @@
 0001|123456|wertghj|vcwedrfgh@vcx.com|HARdware|wedfgh12werfgds|Media|Resuelta
 0002|123456|wertghj|vcwedrfgh@vcx.com|HARdware|wedfgh12werfgds|Media|Pendiente
-0003|asdfgh|123456|1wertgh@gmai.com|software|Baja|12werty123e|En proceso
-0004|asdfgh|123455|1wertgh@gmai.com|software|Baja|12werty123e|Pendiente
+0003|asdfgh|123456|1wertgh@gmai.com|software|Baja|12werty123e|Resuelta
+0004|asdfgh|123455|1wertgh@gmai.com|software|Baja|12werty123e|Resuelta
 0005|asdfgh|123255|1wertgh@gmai.com|software|Alta|12werty123e|Pendiente
 0006|Itzamara|281866|itzamara@gmail.com|hardware|Media|Se me descompuso la pc|Pendiente
 0007|Elizabeth|281718|elizabeth@gmail.com|software|Alta|ni ideaaaa|Pendiente
 ST008|MARA|676767|MARA.JUNIOR.BURRITO67@GMAIL.COM|SOFTWARE|Alta|MARA NECESITA AYUDA PARA COMBATIR EL SIX SEVEN|Resuelta
+ST009|Angel Gabriel|280987|amgelkijd@gmail.com|software|Alta|ingeniero en mecatronica|Pendiente
